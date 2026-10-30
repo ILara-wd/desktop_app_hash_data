@@ -33,6 +33,10 @@ import com.akl.hashshafiles.components.StyledText
 import com.akl.hashshafiles.components.boldStyled
 import com.akl.hashshafiles.components.italicStyled
 import com.akl.hashshafiles.components.lineThroughStyled
+import com.akl.hashshafiles.components.markdown.data.Code.onePreview
+import com.akl.hashshafiles.components.markdown.data.Code.readme
+import com.akl.hashshafiles.components.markdown.data.Code.sampleCode
+import com.akl.hashshafiles.components.markdown.ui.MarkdownView
 import com.akl.hashshafiles.components.semiBoldStyled
 import com.akl.hashshafiles.components.underlineStyled
 import com.akl.hashshafiles.data.FileHash
@@ -67,7 +71,9 @@ fun AppNavigation() {
         //exitTransition = { slideOutVertically() }
     ) {
         composable<Home> {
-            HomeScreen()
+            Column(modifier = Modifier.background(neutralWhite)) {
+                MarkdownView(markdown = readme)
+            }
         }
         composable<Profile> { backStackEntry ->
             val profile: Profile = backStackEntry.toRoute()

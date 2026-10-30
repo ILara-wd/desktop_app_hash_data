@@ -30,6 +30,7 @@ kotlin {
         jvmMain.dependencies {
             implementation(dependencyNotation = compose.desktop.currentOs)
             implementation(dependencyNotation = libs.kotlinx.coroutinesSwing)
+            implementation(libs.androidx.room.external.antlr)
         }
     }
 }
